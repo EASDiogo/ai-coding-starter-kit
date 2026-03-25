@@ -1,6 +1,6 @@
 # PROJ-1: User Authentication & Role Management
 
-## Status: Planned
+## Status: In Progress
 **Created:** 2026-03-25
 **Last Updated:** 2026-03-25
 
@@ -40,7 +40,68 @@
 <!-- Sections below are added by subsequent skills -->
 
 ## Tech Design (Solution Architect)
-_To be added by /architecture_
+
+### Pages & Component Structure
+```
+/login                          ← Public (only page accessible without login)
+└── LoginPage
+    └── LoginForm
+        ├── Email Input
+        ├── Password Input
+        ├── Submit Button
+        └── Error Alert (wrong credentials)
+
+/admin/users                    ← Admin only
+└── UserManagementPage
+    ├── "Invite User" Button → CreateUserDialog
+    │   ├── Full Name Input
+    │   ├── Email Input
+    │   ├── Role Selector (Admin / Accountant / Client)
+    │   └── Send Invite Button
+    ├── UserListTable
+    │   └── UserRow (per user)
+    │       ├── Name + Email
+    │       ├── RoleBadge (color-coded)
+    │       ├── StatusBadge (Active / Inactive)
+    │       └── ActionMenu (Deactivate/Reactivate, Send Password Reset)
+    └── ConfirmActionDialog (reusable)
+
+Middleware (runs on every request)
+├── No session → redirect to /login
+├── Client role → only allow /portal/* routes
+├── Accountant role → only allow /dashboard/* routes
+└── Admin role → allow all routes including /admin/*
+```
+
+### Data Model
+**Supabase Auth** stores: email, encrypted password, session tokens, user ID
+
+**`profiles` table** (our extension):
+| Field | Type | Description |
+|-------|------|-------------|
+| id | ID | Links to Supabase auth user |
+| full_name | Text | Display name |
+| role | Enum | admin / accountant / client |
+| is_active | Boolean | Whether user can log in |
+| created_at | Timestamp | Account creation date |
+
+### Auth Flow
+- Every request → Middleware checks session cookie → redirect to /login if missing
+- On login → Supabase issues JWT stored in cookie → role read on each request
+- Deactivated users → is_active check in middleware → force logout
+
+### Tech Decisions
+| Decision | Why |
+|----------|-----|
+| Supabase Auth | Handles passwords, sessions, reset emails securely out of the box |
+| Profiles table | Extends auth user with role + active status |
+| Next.js Middleware | Server-side session check — cannot be bypassed in browser |
+| Row Level Security | Database-level safety net independent of app code |
+| Cookie-based sessions | Secure and compatible with Next.js server components |
+
+### Dependencies
+- `@supabase/supabase-js` — Core Supabase client
+- `@supabase/ssr` — Next.js cookie-based auth sessions
 
 ## QA Test Results
 _To be added by /qa_
