@@ -12,7 +12,7 @@
 
 | ID | Feature | Status | Spec | Created |
 |----|---------|--------|------|---------|
-| PROJ-1 | User Authentication & Role Management | In Progress | [PROJ-1-user-authentication.md](PROJ-1-user-authentication.md) | 2026-03-25 |
+| PROJ-1 | User Authentication & Role Management | In Review | [PROJ-1-user-authentication.md](PROJ-1-user-authentication.md) | 2026-03-25 |
 | PROJ-2 | Client Management | Planned | [PROJ-2-client-management.md](PROJ-2-client-management.md) | 2026-03-25 |
 | PROJ-3 | Transaction Logs | Planned | [PROJ-3-transaction-logs.md](PROJ-3-transaction-logs.md) | 2026-03-25 |
 | PROJ-4 | Document Export (PDF + CSV) | Planned | [PROJ-4-document-export.md](PROJ-4-document-export.md) | 2026-03-25 |
